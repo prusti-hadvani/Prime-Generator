@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prime Number Generator</title>
+</head>
+<body>
+    <h2>Generate Prime Numbers</h2>
+    <form id="primeForm">
+        <label for="start">Start:</label>
+        <input type="number" id="start" name="start" required>
+        <br><br>
+        <label for="end">End:</label>
+        <input type="number" id="end" name="end" required>
+        <br><br>
+        <input type="submit" value="Generate">
+    </form>
+
+    <div id="primeNumbers"></div>
+
+    <script>
+        document.getElementById('primeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var start = document.getElementById('start').value;
+            var end = document.getElementById('end').value;
+            var data = { 'start': start, 'end': end };
+            fetch('http://127.0.0.1:5000/generate_primes', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                displayPrimeNumbers(data.primes);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+
+        function displayPrimeNumbers(primes) {
+            var primeList = document.getElementById('primeNumbers');
+            primeList.innerHTML = '<h3>Prime Numbers:</h3><ul>';
+            primes.forEach(function(prime) {
+                primeList.innerHTML += '<li>' + prime + '</li>';
+            });
+            primeList.innerHTML += '</ul>';
+        }
+    </script>
+</body>
+</html>
